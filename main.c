@@ -1,3 +1,32 @@
 #include <stdio.h>
-void g(int *p,int *q){int t=*p,r=0;while(t>0){r=(r<<1)|(t&1);t>>=1;}*q=r;}
-int main(void){int n,m;scanf("%d",&n);if(n<=0){printf("NG");return 0;}g(&n,&m);printf("%d,%d",n,m);return 0;}
+
+void reverse_bits(const int *input, int *output)
+{
+    int remaining = *input;
+    int reversed = 0;
+    while (remaining > 0)
+    {
+        // 下位ビットを取り出し、結果を左にずらして末尾に加える。
+        reversed = (reversed << 1) | (remaining & 1);
+        remaining >>= 1;
+    }
+    // 元の整数は保持し、反転した値を出力先に格納する。
+    *output = reversed;
+}
+
+int main(void)
+{
+    int input, output;
+    if (scanf("%d", &input) != 1)
+    {
+        return 0;
+    }
+    if (input <= 0)
+    {
+        printf("NG");
+        return 0;
+    }
+    reverse_bits(&input, &output);
+    printf("%d,%d", input, output);
+    return 0;
+}
